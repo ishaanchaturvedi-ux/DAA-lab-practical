@@ -1,0 +1,40 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+bool exhaustiveSearch(const vector<int>& a, int index, int remaining, vector<int>& chosen){
+    if(remaining==0) return true;
+    if(index==(int)a.size()||remaining<0) return false;
+    chosen.push_back(a[index]);
+    if(exhaustiveSearch(a, index + 1,remaining-a[index],chosen))
+        return true;
+    chosen.pop_back();
+    return exhaustiveSearch(a, index + 1,remaining, chosen);}
+int main(){
+    int n, target;
+    cout<<"EXHAUSTIVE SEARCH - SUBSET SUM\n";
+    cout<<"Enter number of elements: ";
+    cin>>n;
+    if(!cin||n<0)
+        return 1;
+    vector<int>a(n);
+    cout<<"Enter the elements: ";
+    for(int i=0;i<n;i++){
+        cin >> a[i];
+        if(!cin||a[i]<0)
+            return 1;}
+    cout<<"Enter target sum: ";
+    cin>>target;
+    if(!cin||target<0) return 1;
+    vector<int>chosen;
+    if(exhaustiveSearch(a, 0, target, chosen)){
+        cout<<"\nResult: YES\n";
+        cout<<"Subset: {";
+        for (int i = 0; i < (int)chosen.size(); i++){
+            cout << chosen[i];
+            if (i + 1 < (int)chosen.size())
+                cout << ", "; }
+        cout << "}\n";
+    }else{
+        cout<<"\nResult: NO\n";
+        cout<<"No valid subset exists.\n";  }
+    return 0;}
