@@ -1,0 +1,60 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+bool dynamicProgramming(const vector<int>& a, int target, vector<int>& chosen){
+    int n = a.size();
+    vector<vector<bool>>dp(n+1,vector<bool>(target+1,false));
+    for(int i=0;i<=n;i++)
+        dp[i][0]=true;
+    for(int i=1;i<=n;i++){
+        for (int sum = 1; sum <= target; sum++){
+            dp[i][sum]=dp[i-1][sum];
+            if(sum>=a[i-1]){
+                dp[i][sum]=dp[i][sum]|| dp[i - 1][sum - a[i - 1]];
+            }
+        }
+    }
+    if (!dp[n][target])
+        return false;
+    for (int i = n, sum = target;i > 0 && sum > 0; i--){
+        if (!dp[i - 1][sum]) {
+            chosen.push_back(a[i - 1]);
+            sum -= a[i - 1];
+        }
+    }
+    return true;
+}
+int main() {
+    int n, target;
+    cout << "DYNAMIC PROGRAMMING - SUBSET SUM\n";
+    cout << "Enter number of elements: ";
+    cin >> n;
+    if (!cin || n < 0)
+        return 1;
+    vector<int> a(n);
+    cout << "Enter the elements: ";
+    for (int i = 0; i < n; i++) { cin >> a[i];
+        if (!cin || a[i] < 0)
+            return 1;
+    }
+    cout << "Enter target sum: ";
+    cin >> target;
+    if (!cin || target < 0)
+        return 1;
+    vector<int> chosen;
+    if (dynamicProgramming(a, target, chosen)) {
+        cout << "\nResult: YES\n";
+        cout << "Subset: {";
+        for (int i = 0; i < (int)chosen.size(); i++) {
+            cout << chosen[i];
+            if (i + 1 < (int)chosen.size())
+                cout << ", ";
+        }
+        cout << "}\n";
+    }else{
+        cout << "\nResult: NO\n";
+        cout << "No valid subset exists.\n";
+    }
+    return 0;
+}
+
